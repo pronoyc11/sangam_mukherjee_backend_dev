@@ -1,0 +1,21 @@
+{
+  "name": "backend_sangam_mukherjee",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc",
+    "01": "tsx src/01-process.ts",
+    "06": "tsx src/06-callback-promises-async-await",
+    "07": "tsx src/07-file-system.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
