@@ -1,5 +1,6 @@
 import fs, { stat } from "node:fs";
 import path from "node:path";
+import fsPromises from "node:fs/promises";
 
 
 type FileResult = {
@@ -77,14 +78,31 @@ function callbackExamples(): Promise<FileResult> {
         })
     })
 }
+
+async function runPromiseExample(): Promise<FileResult> {
+    await fsPromises.writeFile(promise_path, "This is promise txt", "utf-8");
+
+    await fsPromises.appendFile(promise_path, " this is appended", "utf-8");
+
+    const content = await fsPromises.readFile(promise_path, "utf-8");
+
+    const stat = await fsPromises.stat(promise_path);
+
+    return {
+        style: "promises",
+        filename: path.basename(promise_path),
+        content,
+        sizeInBytes: stat.size
+    }
+}
 async function main(): Promise<void> {
 
     try {
         filePathExist();
         const statResult = fileOpExamples();
         const callbackResult = await callbackExamples();
-
-        console.log([statResult, callbackResult]);
+        const promiseResult = await runPromiseExample();
+        console.log([statResult, callbackResult, promiseResult]);
     } catch (error) {
         const message = error instanceof Error ? error.message : "unknown";
         console.log(message);

@@ -5,9 +5,10 @@
   "main": "index.js",
   "scripts": {
     "build": "tsc",
-    "01": "tsx src/01-process.ts",
-    "06": "tsx src/06-callback-promises-async-await",
-    "07": "tsx src/07-file-system.ts"
+    "02": "tsx src/http/02-routing.ts",
+    "03": "tsx src/http/03-accepting-req-body.ts",
+    "04": "tsx src/http/04-json-response.ts",
+    "05": "tsx src/http/05-calling-external-apis.ts"
   },
   "keywords": [],
   "author": "",
